@@ -17,14 +17,14 @@ Tomas added a C# mapper on `main` that reads stand, plot, and tree records from 
 
 Meshach added C# orchestration on `FRASS-OL` to request key files and launch FVS. The implementation still calls R/rFVS underneath for key file generation and execution. It supports a Year Zero key file with zero growth cycles and a configurable cycle count for other runs. We got the FVS run working on the server, which met the main run milestone. The annual and five-year schedule is outlined in comments but is not automated yet.
 
-Ziang worked on the FVS output handoff on `fvs-output-handoff`. The local changes add a two-file entry point and clearer checks for FVS case, stand, messages, and missing tree output. Those changes are still uncommitted, and the handoff does not yet call Flex Taper or connect to a live FRASS data source.
+Ziang worked on the FVS output handoff on `fvs-output-handoff`. The pushed changes add a two-file entry point and clearer checks for FVS case, stand, messages, and missing tree output. This prepares tree values for Flex Taper; it does not yet call Flex Taper or connect to a live FRASS data source.
 
 ## Unfinished Work
 
-- **End-to-end workflow:** The mapper, runner, and output handoff are on different branches or in local work. We still need to test them together using one real stand and return usable results to FRASS.
+- **End-to-end workflow:** The mapper, runner, and output handoff are on different branches. We still need to test them together using one real stand and return usable results to FRASS.
 - **Run schedule:** The Year Zero path is present, but the planned annual runs for 15 years and five-year runs through year 250 are not implemented as an automated schedule.
 - **Variants:** We started variant-related code, including a habitat-type builder and an `IE`/`PN` species dictionary. We still need to select and validate the right variant and its required inputs for each stand. This is tracked in [#16](https://github.com/zichen04/Serviak-FRASS-Integration-Capstone/issues/16).
-- **Input and output validation:** The field mappings, FVS tree-list output, and tree-ID matching need checks against real Cruiser and FVS databases. Ziang's local handoff changes also need to be committed and reviewed.
+- **Input and output validation:** The field mappings, FVS tree-list output, and tree-ID matching need checks against real Cruiser and FVS databases. Ziang's pushed handoff changes also need review and integration testing.
 - **Pure C# execution:** [#15](https://github.com/zichen04/Serviak-FRASS-Integration-Capstone/issues/15) is a separate follow-up. Sprint 3 moved orchestration into C#; R/rFVS is still used underneath.
 
 ## Completed Issues/User Stories
@@ -34,7 +34,7 @@ Ziang worked on the FVS output handoff on `fvs-output-handoff`. The local change
 ## Incomplete Issues/User Stories
 
 - [#12 — Filter Flex Cruiser data for FVS input](https://github.com/zichen04/Serviak-FRASS-Integration-Capstone/issues/12) — Tomas's mapper is committed, but the real-data mapping and integration checks remain.
-- [#14 — FVS Year Zero Output Handoff](https://github.com/zichen04/Serviak-FRASS-Integration-Capstone/issues/14) — Ziang's newer two-file entry point and checks are local. We still need a real FVS output database and FRASS/Flex Taper integration.
+- [#14 — FVS Year Zero Output Handoff](https://github.com/zichen04/Serviak-FRASS-Integration-Capstone/issues/14) — The two-file entry point and stronger checks are pushed on `fvs-output-handoff`. We still need a real FVS output database and FRASS/Flex Taper integration.
 - [#16 — Support FVS variant selection and variant-specific inputs](https://github.com/zichen04/Serviak-FRASS-Integration-Capstone/issues/16) — Follow-up work created after the sprint for variant choice, required inputs, and validation.
 - [#15 — Run FVS through pure C# instead of R](https://github.com/zichen04/Serviak-FRASS-Integration-Capstone/issues/15) — This was opened after Sprint 3 and is distinct from the completed C# orchestration work.
 
@@ -44,7 +44,7 @@ Ziang worked on the FVS output handoff on `fvs-output-handoff`. The local change
 - [FVSKeyFile.cs](https://github.com/zichen04/Serviak-FRASS-Integration-Capstone/blob/d2d619f/frass/FRASS.FVS/RFVS/FVSKeyFile.cs) and [FVSRunner.cs](https://github.com/zichen04/Serviak-FRASS-Integration-Capstone/blob/d2d619f/frass/FRASS.FVS/RFVS/FVSRunner.cs) — Meshach's C# orchestration on `FRASS-OL`.
 - [FVSKeyFileBuilder.r](https://github.com/zichen04/Serviak-FRASS-Integration-Capstone/blob/d2d619f/frass/FRASS.FVS/RFVS/FVSKeyFileBuilder.r) and [RunFVS.r](https://github.com/zichen04/Serviak-FRASS-Integration-Capstone/blob/d2d619f/frass/FRASS.FVS/RFVS/RunFVS.r) — the R/rFVS code still used by the run path.
 
-Ziang's updated `FvsFlexTaperHandoff.cs` and `FvsTreeListReader.cs` are local changes and have no reviewable GitHub link yet.
+Ziang's [FvsFlexTaperHandoff.cs](https://github.com/zichen04/Serviak-FRASS-Integration-Capstone/blob/6a3d48f/frass/FRASS.FVS/Services/FvsFlexTaperHandoff.cs) and [FvsTreeListReader.cs](https://github.com/zichen04/Serviak-FRASS-Integration-Capstone/blob/6a3d48f/frass/FRASS.FVS/Services/FvsTreeListReader.cs) are available on `fvs-output-handoff` for review (commit [`6a3d48f`](https://github.com/zichen04/Serviak-FRASS-Integration-Capstone/commit/6a3d48f)).
 
 ## Retrospective Summary
 
