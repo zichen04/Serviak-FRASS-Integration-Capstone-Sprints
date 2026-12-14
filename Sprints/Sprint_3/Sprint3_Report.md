@@ -30,7 +30,6 @@ Ziang worked on the FVS output handoff on `fvs-output-handoff`. The local change
 ## Completed Issues/User Stories
 
 - [#13 — Run FVS through R in Serviak](https://github.com/zichen04/Serviak-FRASS-Integration-Capstone/issues/13) — We achieved the server-side FVS run milestone. The issue was still open and marked *In review* when this report was written; the automated multi-year schedule is listed separately above.
-- [#17 — Move FVS run orchestration into C#](https://github.com/zichen04/Serviak-FRASS-Integration-Capstone/issues/17) — Meshach added the C# entry points and launch sequence on `FRASS-OL`. This issue was recorded after the sprint to make the completed work visible. R/rFVS remains part of execution.
 
 ## Incomplete Issues/User Stories
 
